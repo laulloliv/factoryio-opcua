@@ -1,0 +1,17 @@
+services:
+  server-opcua:
+    container_name: server-opcua
+    build: "."
+    env_file: .env
+    volumes:
+      - ".:/code"
+      - "./certificates:/code/certificates"
+    restart: always
+    ports:
+      - "${PORT}:${PORT}"
+    networks:
+      - opcua-network
+
+networks:
+  opcua-network:
+    driver: bridge

@@ -1,0 +1,11 @@
+# Ignore pycache
+*/__pycache__
+__pycache__/*
+# Ignore virtual environments
+venv/
+.env/
+# Ignore IDE settings
+.vscode/
+.idea/
+
+certificates/*.pem
