@@ -1,4 +1,6 @@
 import asyncio
+from src.application.plant_controller import PlantController
+from src.context import PlantContext
 from src.server import OPC
 
 from src.application.inspection import InspectionManager
@@ -12,12 +14,16 @@ async def main():
 
     await server.start_server()
 
-    feed_machine = FeedMachineManager(server)
-    inspection = InspectionManager(server) 
-    blue_cart = BlueCartManager(server)
-    green_cart = GreenCartManager(server)
+    ctx = PlantContext()
+    
+    plant_controller = PlantController(ctx=ctx, opc=server)
+    feed_machine = FeedMachineManager(ctx=ctx, opc=server)
+    inspection = InspectionManager(ctx=ctx, opc=server) 
+    blue_cart = BlueCartManager(ctx=ctx, opc=server)
+    green_cart = GreenCartManager(ctx=ctx, opc=server)
 
     tasks = [
+            asyncio.create_task(plant_controller.run(), name="GlobalManager"),
             asyncio.create_task(feed_machine.run_loop(), name="FeedMachineManager"),
             asyncio.create_task(inspection.run_loop(), name="InspectionManager"),
             asyncio.create_task(blue_cart.run_loop(), name="BlueCartManager"),

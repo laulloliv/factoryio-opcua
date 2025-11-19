@@ -1,6 +1,7 @@
 # Ignore pycache
 */__pycache__
 __pycache__/*
+
 # Ignore virtual environments
 venv/
 .env/
@@ -9,3 +10,4 @@ venv/
 .idea/
 
 certificates/*.pem
+*.pyc

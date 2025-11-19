@@ -4,7 +4,7 @@ class FactorySchema:
     # ENTRANCE BELT
 
     OPC_START_BUTTON = ("OPC_StartButton_S", False)
-    OPC_STOP_BUTTON = ("OPC_StopButton_S", False)
+    OPC_STOP_BUTTON = ("OPC_StopButton_S", True)
     START_BUTTON_0_LIGHT = ("OPC_StartButtonLight_A", False)
     STOP_BUTTON_0_LIGHT = ("OPC_StopButtonLight_A", False)
 
@@ -69,6 +69,10 @@ class FactorySchema:
     OPC_REMOVE_BLUE_EMITTER = ("OPC_RemoveBlueEmitter_A", False)
     OPC_REMOVE_GREEN_EMITTER = ("OPC_RemoveGreenEmitter_A", False)
     OPC_ENTRANCE_EMITER = ("OPC_EntranceEmitter_A", False)
+
+    OPC_EMERGENCY_BUTTON = ("OPC_EmergencyButton_A", False)
+    OPC_RESET_BUTTON = ("OPC_ResetButton_A", False)
+    OPC_MACHINE_STOP_BUTTON = ("OPC_MachineStopButton_A", False)
 
 
 
